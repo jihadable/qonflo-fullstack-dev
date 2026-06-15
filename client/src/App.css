@@ -1,0 +1,333 @@
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-2: #22263a;
+  --border: #2e3250;
+  --accent: #6c63ff;
+  --accent-dim: rgba(108, 99, 255, 0.15);
+  --text: #e8eaf6;
+  --text-muted: #7b82b4;
+  --danger: #ff5c6b;
+  --success: #4caf80;
+  --warning: #f5a623;
+
+  --status-to_do: #7b82b4;
+  --status-pending: #f5a623;
+  --status-in_progress: #6c63ff;
+  --status-done: #4caf80;
+
+  --radius: 10px;
+  --font: "Inter", -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ===== Layout ===== */
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.app-header__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.app-brand { display: flex; align-items: center; gap: 10px; }
+.app-brand__icon { font-size: 22px; color: var(--accent); }
+.app-brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; color: var(--text); }
+
+.app-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  width: 100%;
+  flex: 1;
+}
+
+/* ===== Actor Selector ===== */
+.actor-selector { display: flex; align-items: center; gap: 8px; }
+.actor-selector label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
+.actor-selector select {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ===== Create Task Form ===== */
+.create-task-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.create-task-form h2 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.form-group label { font-size: 12px; color: var(--text-muted); }
+.form-group input,
+.form-group textarea {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: var(--font);
+  font-size: 13px;
+  resize: none;
+  transition: border-color 0.15s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.form-error { color: var(--danger); font-size: 12px; margin-bottom: 8px; }
+
+/* ===== Buttons ===== */
+button {
+  cursor: pointer;
+  border: none;
+  font-family: var(--font);
+  transition: opacity 0.15s, background 0.15s;
+}
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) { opacity: 0.85; }
+
+.btn-text {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.btn-text:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+
+.create-task-form button[type="submit"] {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  padding: 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.create-task-form button[type="submit"]:hover:not(:disabled) { opacity: 0.85; }
+
+.btn-icon {
+  background: transparent;
+  color: var(--text-muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-delete:hover:not(:disabled) { background: rgba(255,92,107,0.15); color: var(--danger); }
+
+/* ===== Task Area ===== */
+.task-area__header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.task-area__header h2 { font-size: 18px; font-weight: 700; }
+.task-count { font-size: 12px; color: var(--text-muted); }
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* ===== Task Card ===== */
+.task-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s;
+}
+.task-card:hover { border-color: var(--accent); }
+
+.task-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.task-card__title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.task-card__desc { font-size: 13px; color: var(--text-muted); }
+.task-card__error { font-size: 11px; }
+.task-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.task-done-badge { font-size: 12px; color: var(--success); font-weight: 600; }
+
+/* ===== Status badges ===== */
+.status-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.status-to_do    { background: rgba(123,130,180,0.15); color: var(--status-to_do); }
+.status-pending  { background: rgba(245,166,35,0.15);  color: var(--status-pending); }
+.status-in_progress { background: rgba(108,99,255,0.15); color: var(--status-in_progress); }
+.status-done     { background: rgba(76,175,128,0.15);  color: var(--status-done); }
+
+/* ===== Status progress track ===== */
+.status-track {
+  display: flex;
+  gap: 4px;
+  height: 4px;
+}
+.status-track__step {
+  flex: 1;
+  background: var(--border);
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+.status-track__step--done { background: var(--accent); }
+
+/* ===== State messages ===== */
+.state-msg {
+  color: var(--text-muted);
+  padding: 40px 0;
+  text-align: center;
+  font-size: 14px;
+}
+.state-msg--error { color: var(--danger); }
+.state-msg__detail { font-size: 12px; margin-top: 4px; opacity: 0.7; }
+
+/* ===== Modal ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 16px;
+}
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 560px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-header h3 { font-size: 15px; font-weight: 700; }
+.modal-close {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-close:hover { background: var(--surface-2); color: var(--text); }
+.modal-body {
+  overflow-y: auto;
+  padding: 16px 20px;
+  flex: 1;
+}
+.log-empty { color: var(--text-muted); text-align: center; padding: 24px 0; font-size: 13px; }
+
+/* ===== Audit log list ===== */
+.audit-log-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.audit-log-entry {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.audit-log-entry:last-child { border-bottom: none; }
+
+.log-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.log-content { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.log-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+.log-badges { display: flex; align-items: center; gap: 6px; }
+.log-arrow { color: var(--text-muted); font-size: 12px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .app-main {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 20px;
+  }
+}
